@@ -208,11 +208,11 @@
       </div>
 
       <a
+        id="apk-download-btn"
         class="download-btn"
         href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.4.7/movie-app.apk"
         target="_blank"
         rel="noopener noreferrer"
-        download="movie-app.apk"
       >
         Download Nooflix APK
       </a>
@@ -231,5 +231,18 @@
       Nooflix Official Download Page
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("apk-download-btn");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        const url = btn.getAttribute("href");
+        if (!url) return;
+        e.preventDefault();
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
 </body>
 </html>
