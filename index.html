@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="LrzSUZPCyPTMvp83UMI8abMsBKLN0_iyECgpK1fMj0A" />
@@ -241,42 +241,26 @@
       const btn = document.getElementById("apk-download-btn");
       const versionPill = document.getElementById("version-pill");
 
-      if (btn) {
-        btn.addEventListener("click", function (e) {
-          const url = btn.getAttribute("href");
-          if (!url) return;
-          e.preventDefault();
-          window.open(url, "_blank", "noopener,noreferrer");
-        });
-      }
-
       fetch(VERSION_JSON_URL + "?t=" + Date.now(), { cache: "no-store" })
         .then(function (res) {
-          if (!res.ok) throw new Error("Network response was not ok");
+          if (!res.ok) return null;
           return res.json();
         })
         .then(function (data) {
           if (!data || typeof data !== "object") return;
 
-          const latestVersion =
-            typeof data.version === "string" ? data.version.trim() : "";
-          const latestUrl = typeof data.url === "string" ? data.url.trim() : "";
-
-          if (latestVersion && versionPill) {
-            versionPill.textContent = "Version: " + latestVersion;
+          if (typeof data.version === "string" && data.version.trim() && versionPill) {
+            versionPill.textContent = "Version: " + data.version.trim();
           }
 
-          if (
-            latestUrl &&
-            btn &&
-            (latestUrl.startsWith("https://") || latestUrl.startsWith("http://"))
-          ) {
-            btn.setAttribute("href", latestUrl);
+          if (typeof data.url === "string" && btn) {
+            const cleanUrl = data.url.trim();
+            if (cleanUrl.startsWith("https://") || cleanUrl.startsWith("http://")) {
+              btn.setAttribute("href", cleanUrl);
+            }
           }
         })
-        .catch(function () {
-          // Keep existing fallback version and download link if JSON cannot be fetched
-        });
+        .catch(function () {});
     })();
   </script>
 </body>
