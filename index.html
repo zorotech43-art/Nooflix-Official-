@@ -203,7 +203,7 @@
       </p>
 
       <div class="meta-row">
-        <span class="meta-pill">Version: 1.5.0</span>
+        <span id="version-pill" class="meta-pill">Version: 1.5.0</span>
         <span class="meta-pill">Platform: Android</span>
         <span class="meta-pill">Format: .APK</span>
       </div>
@@ -236,14 +236,47 @@
 
   <script>
     (function () {
+      const VERSION_JSON_URL =
+        "https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/version.json";
       const btn = document.getElementById("apk-download-btn");
-      if (!btn) return;
-      btn.addEventListener("click", function (e) {
-        const url = btn.getAttribute("href");
-        if (!url) return;
-        e.preventDefault();
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
+      const versionPill = document.getElementById("version-pill");
+
+      if (btn) {
+        btn.addEventListener("click", function (e) {
+          const url = btn.getAttribute("href");
+          if (!url) return;
+          e.preventDefault();
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      fetch(VERSION_JSON_URL + "?t=" + Date.now(), { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Network response was not ok");
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data !== "object") return;
+
+          const latestVersion =
+            typeof data.version === "string" ? data.version.trim() : "";
+          const latestUrl = typeof data.url === "string" ? data.url.trim() : "";
+
+          if (latestVersion && versionPill) {
+            versionPill.textContent = "Version: " + latestVersion;
+          }
+
+          if (
+            latestUrl &&
+            btn &&
+            (latestUrl.startsWith("https://") || latestUrl.startsWith("http://"))
+          ) {
+            btn.setAttribute("href", latestUrl);
+          }
+        })
+        .catch(function () {
+          // Keep existing fallback version and download link if JSON cannot be fetched
+        });
     })();
   </script>
 </body>
