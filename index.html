@@ -7,7 +7,7 @@
   <title>Nooflix APK Download — Official Page</title>
   <meta name="description" content="Download the official Nooflix APK for Android. Fast, clean, and easy installation guide." />
   <style>
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -63,7 +63,7 @@
     .hero {
       padding: 28px 22px 24px;
       text-align: center;
-      background: radial-gradient(circle at top, rgba(255, 46, 76, 0.16), transparent 65%);
+      background: radial-gradient(circle at top, rgba(255, 46, 76, 0.14), transparent 65%);
     }
 
     .logo-box {
@@ -203,7 +203,7 @@
       </p>
 
       <div class="meta-row">
-        <span class="meta-pill">Version: 1.2.8</span>
+        <span class="meta-pill">Version: 1.5.0</span>
         <span class="meta-pill">Platform: Android</span>
         <span class="meta-pill">Format: .APK</span>
       </div>
@@ -211,7 +211,12 @@
       <a
         id="apk-download-btn"
         class="download-btn"
-        href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.2.8/movie-app.apk"
+        href="{
+  "version": "1.2.8",
+  "build": 20,
+  "url":"https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.2.8/movie-app.apk",
+  "notes": "Latest build update"
+}"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -233,5 +238,18 @@
       Nooflix Official Download Page
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("apk-download-btn");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        const url = btn.getAttribute("href");
+        if (!url) return;
+        e.preventDefault();
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    })();
+  </script>
 </body>
 </html>
